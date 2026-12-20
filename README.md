@@ -86,7 +86,17 @@ cd studio
 npm run deploy
 ```
 
-The Studio is deployed at **https://imbeka-portfolio.sanity.studio/** (project `z67e015r`, app id `rq8xteyhcnkbpyo6jim5oh3g`).
+The Studio is deployed at **https://imbeka-portfolio.sanity.studio/** (project `z67e015r`, app id `c6klamom5r0duqjvd964rec3`).
+
+Open that URL directly and sign in with the project owner account (GitHub user `imbeka06`, email `imbeka06@gmail.com`). Other Sanity accounts cannot read this project. Do not use **Add studio URL** in the Sanity dashboard for a `*.sanity.studio` link; the studio is already deployed and listed there. If the dashboard still cannot open it, redeploy from the owner account:
+
+```sh
+cd studio
+npx sanity login
+npx sanity undeploy -y
+# remove the deployment.appId line from sanity.cli.js, then:
+npx sanity deploy
+```
 
 If `sanity deploy` fails with a permission or project error, the CLI is logged in to a different Sanity account than the project owner. Log in with the account that owns the project, or run the deploy with the project write token:
 
