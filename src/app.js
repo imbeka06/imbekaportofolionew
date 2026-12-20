@@ -102,6 +102,17 @@
                     submitBtn.disabled = true;
                     if (status) status.textContent = '';
 
+                    const mailtoHref = 'mailto:imbeka06@gmail.com'
+                        + '?subject=' + encodeURIComponent(`Portfolio message from ${name}`)
+                        + '&body=' + encodeURIComponent(`${message}\n\nFrom: ${name} (${email})`);
+                    const showFallback = (text) => {
+                        if (!status) return;
+                        status.innerHTML = text + ' You can <a href="' + mailtoHref + '">open your email app</a> with the message ready to send.';
+                        status.className = 'contact-form-status error';
+                    };
+
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 15000);
                     try {
                         const response = await fetch('https://formsubmit.co/ajax/imbeka06@gmail.com', {
                             method: 'POST',
@@ -113,9 +124,14 @@
                                 _subject: `Portfolio message from ${name}`,
                                 _replyto: email,
                                 _template: 'table'
-                            })
+                            }),
+                            signal: controller.signal
                         });
                         if (!response.ok) throw new Error(`Email service returned HTTP ${response.status}`);
+                        const result = await response.json().catch(() => ({}));
+                        if (result && String(result.success) === 'false') {
+                            throw new Error(result.message || 'Email service rejected the message');
+                        }
                         if (status) {
                             status.textContent = 'Message sent. Thank you!';
                             status.className = 'contact-form-status success';
@@ -124,11 +140,11 @@
                         setTimeout(() => closeModal('contactModal'), 1500);
                     } catch (error) {
                         console.warn('Could not send the contact message.', error);
-                        if (status) {
-                            status.innerHTML = 'Could not send the message. Please email me directly at <a href="mailto:imbeka06@gmail.com">imbeka06@gmail.com</a>.';
-                            status.className = 'contact-form-status error';
-                        }
+                        showFallback(error && error.name === 'AbortError'
+                            ? 'The email service took too long to answer.'
+                            : 'Could not send the message.');
                     } finally {
+                        clearTimeout(timer);
                         submitBtn.textContent = 'Send Message';
                         submitBtn.disabled = false;
                     }
