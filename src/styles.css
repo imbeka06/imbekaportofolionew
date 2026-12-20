@@ -916,6 +916,22 @@
             resize: vertical;
         }
         
+        .contact-form-status {
+            margin: 0 0 12px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .contact-form-status.success {
+            color: #1a7a4a;
+        }
+        .contact-form-status.error {
+            color: #b00020;
+        }
+        .contact-form-status a {
+            color: var(--theme-gold);
+            text-decoration: underline;
+        }
+
         .submit-btn {
             background-color: var(--theme-gold);
             color: var(--theme-black);

@@ -86,24 +86,54 @@
                 });
             });
 
-            // Handle form submission
-            document.getElementById('contactForm').addEventListener('submit', function(e) {
-                e.preventDefault();
-                // We're avoiding alert(). We can add a simple confirmation.
-                const form = document.getElementById('contactForm');
-                const submitBtn = form.querySelector('.submit-btn');
-                submitBtn.textContent = 'Sending...'; // Indicate processing
-                submitBtn.disabled = true; // Disable button briefly
+            // Handle form submission (sends real email through FormSubmit)
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const form = contactForm;
+                    const submitBtn = form.querySelector('.submit-btn');
+                    const status = document.getElementById('contactFormStatus');
+                    const name = (form.elements.name.value || '').trim();
+                    const email = (form.elements.email.value || '').trim();
+                    const message = (form.elements.message.value || '').trim();
 
-                // Simulate sending
-                setTimeout(() => {
-                     closeModal('contactModal');
-                     submitBtn.textContent = 'Send Message';
-                     submitBtn.disabled = false; // Re-enable
-                     form.reset();
-                     // You could add a success message here using a toast notification if desired
-                }, 1500); // Shorter delay
-            });
+                    submitBtn.textContent = 'Sending...';
+                    submitBtn.disabled = true;
+                    if (status) status.textContent = '';
+
+                    try {
+                        const response = await fetch('https://formsubmit.co/ajax/imbeka06@gmail.com', {
+                            method: 'POST',
+                            headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+                            body: JSON.stringify({
+                                name: name,
+                                email: email,
+                                message: message,
+                                _subject: `Portfolio message from ${name}`,
+                                _replyto: email,
+                                _template: 'table'
+                            })
+                        });
+                        if (!response.ok) throw new Error(`Email service returned HTTP ${response.status}`);
+                        if (status) {
+                            status.textContent = 'Message sent. Thank you!';
+                            status.className = 'contact-form-status success';
+                        }
+                        form.reset();
+                        setTimeout(() => closeModal('contactModal'), 1500);
+                    } catch (error) {
+                        console.warn('Could not send the contact message.', error);
+                        if (status) {
+                            status.innerHTML = 'Could not send the message. Please email me directly at <a href="mailto:imbeka06@gmail.com">imbeka06@gmail.com</a>.';
+                            status.className = 'contact-form-status error';
+                        }
+                    } finally {
+                        submitBtn.textContent = 'Send Message';
+                        submitBtn.disabled = false;
+                    }
+                });
+            }
         });
         
         function showView(view) {
