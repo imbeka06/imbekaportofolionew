@@ -111,7 +111,7 @@ After deployment, content changes only require editing and publishing in Studio;
 
 ## Contact form
 
-The contact form sends email through [FormSubmit](https://formsubmit.co) to `imbeka06@gmail.com` (see `src/app.js`). The first message triggers an activation email to `imbeka06@gmail.com`. Open that email and click the activation link once; all later messages are delivered normally. If the send fails, the form shows a direct `mailto:` link as a backup.
+The contact form sends email through [Web3Forms](https://web3forms.com) to `imbeka06@gmail.com` (see `src/app.js`). Get a free access key at https://web3forms.com with `imbeka06@gmail.com` and put it in `window.CONTACT_CONFIG.web3formsAccessKey` in `src/sanity-config.js`. Messages are then delivered directly. If the send fails, the form shows a direct `mailto:` link as a backup.
 
 ## Content behavior
 

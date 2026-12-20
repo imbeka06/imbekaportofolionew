@@ -9,3 +9,12 @@ window.SANITY_CONFIG = {
     apiVersion: '2025-01-01',
     useCdn: true
 };
+
+/*
+ * Contact form settings.
+ * Get a free access key at https://web3forms.com using imbeka06@gmail.com
+ * and paste it here. The key is public and safe to keep in this file.
+ */
+window.CONTACT_CONFIG = {
+    web3formsAccessKey: ''
+};

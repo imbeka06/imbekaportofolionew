@@ -86,7 +86,7 @@
                 });
             });
 
-            // Handle form submission (sends real email through FormSubmit)
+            // Handle form submission (sends real email through Web3Forms)
             const contactForm = document.getElementById('contactForm');
             if (contactForm) {
                 contactForm.addEventListener('submit', async function(e) {
@@ -111,26 +111,36 @@
                         status.className = 'contact-form-status error';
                     };
 
+                    const accessKey = (window.CONTACT_CONFIG && window.CONTACT_CONFIG.web3formsAccessKey || '').trim();
+                    if (!accessKey) {
+                        showFallback('The email service is not set up yet.');
+                        submitBtn.textContent = 'Send Message';
+                        submitBtn.disabled = false;
+                        return;
+                    }
+
                     const controller = new AbortController();
                     const timer = setTimeout(() => controller.abort(), 15000);
                     try {
-                        const response = await fetch('https://formsubmit.co/ajax/imbeka06@gmail.com', {
+                        const response = await fetch('https://api.web3forms.com/submit', {
                             method: 'POST',
                             headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
                             body: JSON.stringify({
+                                access_key: accessKey,
                                 name: name,
                                 email: email,
+                                replyto: email,
+                                subject: `Portfolio message from ${name}`,
+                                from_name: name,
                                 message: message,
-                                _subject: `Portfolio message from ${name}`,
-                                _replyto: email,
-                                _template: 'table'
+                                botcheck: ''
                             }),
                             signal: controller.signal
                         });
                         if (!response.ok) throw new Error(`Email service returned HTTP ${response.status}`);
                         const result = await response.json().catch(() => ({}));
-                        if (result && String(result.success) === 'false') {
-                            throw new Error(result.message || 'Email service rejected the message');
+                        if (!result || result.success !== true) {
+                            throw new Error((result && result.message) || 'Email service rejected the message');
                         }
                         if (status) {
                             status.textContent = 'Message sent. Thank you!';
@@ -143,6 +153,7 @@
                         showFallback(error && error.name === 'AbortError'
                             ? 'The email service took too long to answer.'
                             : 'Could not send the message.');
+                        if (status) status.title = (error && error.message) || '';
                     } finally {
                         clearTimeout(timer);
                         submitBtn.textContent = 'Send Message';
