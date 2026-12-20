@@ -13,8 +13,9 @@
 //   Dry-run (build + print the payload, no writes):
 //        node scripts/seed-content.mjs --dry-run
 //
-// Skipped on purpose (no hardcoded source): certification, photo (Unsplash
-// placeholders are not real assets — upload your own in Studio), adventureHighlight.
+// Resume content is reflected in experience, education, certification, skills
+// and projects. Skipped on purpose: photo (Unsplash placeholders are not real
+// assets — upload your own in Studio), adventureHighlight.
 
 const DRY_RUN = process.argv.includes('--dry-run');
 
@@ -48,7 +49,7 @@ const docs = [
     _id: 'site-settings',
     _type: 'siteSettings',
     name: 'Simon Musa Imbeka',
-    professionalTagline: 'Fullstack Developer | Microsoft BC Developer & Test Engineer | Systems Developer & Reseacher',
+    professionalTagline: 'Fullstack Developer | AI & Data Science | Mathematics & Computer Science Graduate',
     developerTagline: 'Hello my fellow dev 🌤 Let\'s build something awesome together!',
     about: 'When I\'m not coding, you\'ll find me exploring the world or pursuing my next adventure.',
     email: 'imbeka06@gmail.com',
@@ -58,76 +59,136 @@ const docs = [
     instagramUrl: 'https://www.instagram.com/imbeka_musa',
   },
 
-  // Professional experience
+  // Professional experience (from resume)
   {
     _id: 'experience-1',
     _type: 'experience',
-    title: 'Business Central Developer & Test Engineer',
-    company: 'Agile Business Solutions Ltd (Certified Microsoft Gold Partner)',
-    startDate: 'June 2025',
-    endDate: 'August 2025',
+    title: 'IT & Marketing Lead',
+    company: 'TamTech Tools Limited',
+    startDate: 'June 2026',
+    endDate: 'October 2026',
     highlights: [
-      'Develop and customize Microsoft Dynamics 365 Business Central solutions using AL Language',
-      'Test ERP modules, validate integrations, and ensure system reliability',
-      'Collaborate in agile teams, applying modern software engineering practices to enterprise solutions',
+      'Directed digital infrastructure and technical systems while bridging core software development with commercial operations',
+      'Architected scalable backend services, designed and modeled relational database schemas, and engineered high-performance APIs for secure transactions',
+      'Built, tested, and deployed responsive cross-platform web and mobile applications to power internal workflows and user interfaces',
+      'Managed end-to-end website deployment, continuous feature updates, and routine maintenance to ensure platform uptime and security standards',
+      'Structured product catalogs and digital assets to guarantee data consistency across systems',
+      'Integrated digital marketing lead capture workflows that streamlined customer onboarding and software product adoption',
+      'Engineered an offline-first admin dashboard with a cache-first strategy using Supabase + TanStack Query + Zustand, ensuring data consistency across screens and reducing DB reads by ~80%',
     ],
     order: 1,
   },
   {
     _id: 'experience-2',
     _type: 'experience',
-    title: 'Independent Developer & Researcher',
-    company: '',
-    startDate: '2022',
-    endDate: '',
+    title: 'Machine Learning Engineer Intern',
+    company: 'Future Interns',
+    startDate: 'December 2025',
+    endDate: 'February 2026',
     highlights: [
-      'ERP System Developer: Designed and maintained a custom ERP system for business automation',
-      'Low-Level Programming: Built a Kahoot-style application in C and C++',
-      'Web Builder: Developing a web-building tool to simplify deployment',
-      'Electronic Hardware Debugger: Research and creation of debugging tools',
+      'Assisted in developing and implementing machine learning models to analyze data and generate predictive insights',
+      'Cleaned, preprocessed, and performed exploratory data analysis (EDA) on large datasets using Python and standard ML libraries',
+      'Supported the training, testing, evaluation, and performance optimization of machine learning models',
+      'Collaborated with teams to visualize research findings and document data-driven solutions for real-world problems',
     ],
     order: 2,
+  },
+  {
+    _id: 'experience-3',
+    _type: 'experience',
+    title: 'Data Science & Analytics Intern',
+    company: 'Future Interns',
+    startDate: 'October 2025',
+    endDate: 'December 2025',
+    highlights: [
+      'Collected, cleaned, and organized multi-source datasets to support organizational decision-making processes',
+      'Conducted statistical analysis and built data visualizations to uncover actionable trends and operational patterns',
+      'Developed executive dashboards and performance reports for both technical and non-technical stakeholders',
+      'Evaluated predictive data models and supported database queries and pipeline workflows',
+    ],
+    order: 3,
+  },
+  {
+    _id: 'experience-4',
+    _type: 'experience',
+    title: 'Software Development Intern',
+    company: 'Agile Business Solutions',
+    startDate: 'June 2025',
+    endDate: 'August 2025',
+    highlights: [
+      'Analyzed and developed enterprise resource planning (ERP) systems utilizing C/AL and Microsoft Dynamics 365 Business Central',
+      'Conducted system testing and quality assurance (QA) on custom enterprise software applications',
+      'Engineered bespoke software solutions tailored to customer business requirements',
+    ],
+    order: 4,
+  },
+  {
+    _id: 'experience-5',
+    _type: 'experience',
+    title: 'Clerical Officer & Teaching Assistant',
+    company: 'Thika Road Baptist College',
+    startDate: 'May 2022',
+    endDate: 'July 2022',
+    highlights: [
+      'Managed document filing systems, general clerical workflows, and department communications',
+      'Provided instructional and operational support to teaching staff in a fast-paced environment',
+    ],
+    order: 5,
   },
 
   // Education
   {
     _id: 'education-1',
     _type: 'education',
-    degree: 'BSc Mathematics and Computer Science',
-    institution: 'Jomo Kenyatta University of Agriculture and Technology',
+    degree: 'Bachelor of Science in Mathematics and Computer Science',
+    institution: 'Jomo Kenyatta University of Agriculture and Technology (JKUAT)',
     startDate: '2022',
     endDate: '2026',
-    notes: '',
+    notes: 'Specialization: Computer Science & Applied Mathematics',
     order: 1,
   },
   {
     _id: 'education-2',
     _type: 'education',
-    degree: 'High School Diploma',
-    institution: 'The Lenana School',
+    degree: 'Kenya Certificate of Secondary Education (K.C.S.E)',
+    institution: 'Lenana School',
     startDate: '2018',
     endDate: '2021',
     notes: 'Activities: Baseball player, sports enthusiast',
     order: 2,
   },
 
-  // Skill categories — recruiter
-  { _id: 'skill-recruiter-frontend', _type: 'skillCategory', title: 'Frontend', skills: ['React.js', 'JavaScript', 'TypeScript', 'HTML/CSS'], group: 'recruiter', order: 1 },
-  { _id: 'skill-recruiter-backend', _type: 'skillCategory', title: 'Backend', skills: ['Node.js/Express', 'Java', 'Python/Django & Flask', 'C/C++'], group: 'recruiter', order: 2 },
-  { _id: 'skill-recruiter-databases', _type: 'skillCategory', title: 'Databases', skills: ['MongoDB', 'PostgreSQL', 'MySQL'], group: 'recruiter', order: 3 },
-  { _id: 'skill-recruiter-tools', _type: 'skillCategory', title: 'Tools & Others', skills: ['Git/GitHub', 'Docker', 'Linux', 'MATLAB', 'AL Language'], group: 'recruiter', order: 4 },
+  // Certification
+  {
+    _id: 'certification-1',
+    _type: 'certification',
+    name: 'Certificate in Computer Assembly and Hardware Repair',
+    issuer: 'JKUAT',
+    date: '2022 – 2023',
+    order: 1,
+  },
+
+  // Skill categories — recruiter (from resume)
+  { _id: 'skill-recruiter-languages', _type: 'skillCategory', title: 'Languages', skills: ['Python', 'JavaScript', 'TypeScript', 'C', 'C++', 'R', 'SQL', 'AL (Application Language)'], group: 'recruiter', order: 1 },
+  { _id: 'skill-recruiter-web', _type: 'skillCategory', title: 'Web & Frameworks', skills: ['React.js', 'Next.js 14 (App Router)', 'Node.js', 'Express.js', 'FastAPI', 'HTML5', 'CSS3', 'Tailwind CSS', 'D3.js'], group: 'recruiter', order: 2 },
+  { _id: 'skill-recruiter-backend', _type: 'skillCategory', title: 'Backend & BaaS', skills: ['Supabase (PostgreSQL, Auth, Realtime, Storage)', 'RESTful APIs', 'Node.js API Routes'], group: 'recruiter', order: 3 },
+  { _id: 'skill-recruiter-state', _type: 'skillCategory', title: 'State & Data Fetching', skills: ['Zustand', 'TanStack Query (React Query)', 'Offline-First Caching', 'Stale-while-revalidate'], group: 'recruiter', order: 4 },
+  { _id: 'skill-recruiter-ai', _type: 'skillCategory', title: 'AI & Data Science', skills: ['PyTorch', 'Graph Neural Networks (GNN)', 'YOLOv8', 'Temporal Modeling', 'EDA'], group: 'recruiter', order: 5 },
+  { _id: 'skill-recruiter-tools', _type: 'skillCategory', title: 'Databases & Tools', skills: ['PostgreSQL', 'MySQL', 'Neo4j', 'Git', 'GitHub', 'Linux', 'MATLAB'], group: 'recruiter', order: 6 },
+  { _id: 'skill-recruiter-practices', _type: 'skillCategory', title: 'Engineering Practices', skills: ['Agile/Scrum', 'TDD', 'System Architecture', 'RESTful API Design', 'Performance Optimization & Caching'], group: 'recruiter', order: 7 },
 
   // Skill categories — developer
-  { _id: 'skill-developer-frontend', _type: 'skillCategory', title: 'Frontend', skills: ['React.js', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind'], group: 'developer', order: 1 },
-  { _id: 'skill-developer-backend', _type: 'skillCategory', title: 'Backend', skills: ['Node.js/Express', 'Java', 'Python', 'Django', 'Flask', 'C/C++'], group: 'developer', order: 2 },
-  { _id: 'skill-developer-databases', _type: 'skillCategory', title: 'Databases', skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'Firebase'], group: 'developer', order: 3 },
-  { _id: 'skill-developer-devops', _type: 'skillCategory', title: 'DevOps & Tools', skills: ['Git/GitHub', 'Docker', 'Linux', 'AWS', 'VS Code', 'MATLAB'], group: 'developer', order: 4 },
+  { _id: 'skill-developer-frontend', _type: 'skillCategory', title: 'Frontend', skills: ['React.js', 'Next.js 14 (App Router)', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'D3.js'], group: 'developer', order: 1 },
+  { _id: 'skill-developer-backend', _type: 'skillCategory', title: 'Backend', skills: ['Node.js', 'Express.js', 'FastAPI', 'RESTful APIs', 'Supabase', 'C', 'C++', 'Python', 'R'], group: 'developer', order: 2 },
+  { _id: 'skill-developer-databases', _type: 'skillCategory', title: 'Databases', skills: ['PostgreSQL', 'MySQL', 'Neo4j', 'Supabase', 'SQL'], group: 'developer', order: 3 },
+  { _id: 'skill-developer-devops', _type: 'skillCategory', title: 'DevOps & Tools', skills: ['Git', 'GitHub', 'Linux', 'MATLAB', 'Zustand', 'TanStack Query', 'Agile/Scrum', 'TDD'], group: 'developer', order: 4 },
+  { _id: 'skill-developer-ai', _type: 'skillCategory', title: 'AI & Data', skills: ['PyTorch', 'Graph Neural Networks (GNN)', 'YOLOv8', 'Temporal Modeling', 'EDA', 'AL (Application Language)'], group: 'developer', order: 5 },
 
   // Featured projects
   {
     _id: 'project-hybrid-gnn-fraud-intel', _type: 'project',
     title: 'Hybrid GNN Fraud Intel',
-    technologies: ['Python', 'Graph Neural Networks', 'Machine Learning'],
+    technologies: ['PyTorch Geometric', 'Neo4j', 'FastAPI', 'Graph Neural Networks'],
     description: 'A real-time hybrid GNN and ML framework to detect organized fraud rings and synthetic identities in mobile money ecosystems. Features a dynamic transaction graph engine. ⭐ 2 · 🍴 4',
     githubUrl: 'https://github.com/imbeka06/hybrid-gnn-fraud-intel',
     liveUrl: 'https://hybrid-gnn-fraud-intel.netlify.app/',
@@ -136,7 +197,7 @@ const docs = [
   {
     _id: 'project-civic-lens', _type: 'project',
     title: 'CIVIC LENS',
-    technologies: ['JavaScript', 'Graph Theory', 'AI', 'Temporal Modeling'],
+    technologies: ['FastAPI', 'React.js', 'D3.js', 'Graph Theory', 'Temporal Modeling'],
     description: 'An elite-tier, AI-powered political influence laboratory. Uses graph theory and temporal modeling to detect hidden funding alliances, measure political entrenchment, and simulate influence. ⭐ 1 · 🍴 3',
     githubUrl: 'https://github.com/imbeka06/CIVIC_LENS',
     liveUrl: 'https://civic-lenswatch.netlify.app/',
@@ -145,7 +206,7 @@ const docs = [
   {
     _id: 'project-research-assistant-system', _type: 'project',
     title: 'Research Assistant System',
-    technologies: ['Python', 'AI', 'NLP'],
+    technologies: ['Python', 'AI Workflow Automation'],
     description: 'A Universal Research Assistant & Defense Simulator — an AI-powered research workflow system that helps students and researchers think, structure, and defend academic work without ghostwriting. ⭐ 1',
     githubUrl: 'https://github.com/imbeka06/Research-Assistant-System',
     liveUrl: 'https://imbeka-research-assistant-system.streamlit.app/',
@@ -172,11 +233,38 @@ const docs = [
   {
     _id: 'project-neurovision-assist', _type: 'project',
     title: 'NeuroVision Assist',
-    technologies: ['Python', 'YOLOv8', 'Edge Computing', 'HTML'],
+    technologies: ['YOLOv8', 'Computer Vision', 'Edge AI', 'Python'],
     description: 'An offline AI mobility assistant for visually impaired pedestrians. Uses Tethered Edge Computing (YOLOv8 + standard smartphones) to provide real-time, step-based spatial navigation.',
     githubUrl: 'https://github.com/imbeka06/neurovision-assist',
     liveUrl: '',
     featured: true, order: 6,
+  },
+  {
+    _id: 'project-b2b-web-platform', _type: 'project',
+    title: 'B2B Web Platform',
+    technologies: ['Web Development', 'E-commerce'],
+    description: 'An e-commerce transaction engine designed for business-to-business commerce.',
+    githubUrl: '',
+    liveUrl: '',
+    featured: true, order: 7,
+  },
+  {
+    _id: 'project-hospital-patient-record-system', _type: 'project',
+    title: 'Hospital Patient Record System',
+    technologies: ['C', 'Data Encryption'],
+    description: 'A C-based record management system featuring data encryption, updating, and corrupt data handling.',
+    githubUrl: '',
+    liveUrl: '',
+    featured: true, order: 8,
+  },
+  {
+    _id: 'project-smart-city-traffic-light-controller', _type: 'project',
+    title: 'Smart City Traffic Light Controller',
+    technologies: ['C', 'Embedded Systems'],
+    description: 'A C application built to handle traffic flow logic and buffer overflow scenarios from faulty sensors.',
+    githubUrl: '',
+    liveUrl: '',
+    featured: true, order: 9,
   },
 
   // Blog posts
@@ -350,7 +438,12 @@ const docs = [
 ];
 
 // --- build + (optionally) write -----------------------------------------
-const mutations = docs.map((doc) => ({ createOrReplace: doc }));
+// Old skill ids that were renamed in the resume update.
+const obsoleteIds = ['skill-recruiter-frontend', 'skill-recruiter-databases'];
+const mutations = [
+  ...obsoleteIds.map((id) => ({ delete: { id } })),
+  ...docs.map((doc) => ({ createOrReplace: doc })),
+];
 
 const byType = docs.reduce((acc, d) => {
   acc[d._type] = (acc[d._type] || 0) + 1;
@@ -413,6 +506,7 @@ try {
     "siteSettings": count(*[_type=="siteSettings"]),
     "experience": count(*[_type=="experience"]),
     "education": count(*[_type=="education"]),
+    "certification": count(*[_type=="certification"]),
     "skillCategory": count(*[_type=="skillCategory"]),
     "project": count(*[_type=="project"]),
     "post": count(*[_type=="post"]),
