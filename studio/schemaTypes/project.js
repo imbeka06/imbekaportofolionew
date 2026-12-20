@@ -6,6 +6,7 @@ export const project = defineType({
   type: 'document',
   fields: [
     defineField({name: 'title', title: 'Title', type: 'string', validation: (rule) => rule.required()}),
+    defineField({name: 'image', title: 'Preview image', type: 'image', options: {hotspot: true}, description: 'Screenshot or photo shown at the top of the project card'}),
     defineField({name: 'technologies', title: 'Technologies', type: 'array', of: [{type: 'string'}], options: {layout: 'tags'}}),
     defineField({name: 'description', title: 'Description', type: 'text', rows: 5, validation: (rule) => rule.required()}),
     defineField({name: 'githubUrl', title: 'GitHub URL', type: 'url'}),

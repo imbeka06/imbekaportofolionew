@@ -14,7 +14,7 @@
     const endpoint = `https://${config.projectId}.${host}.sanity.io/v${apiVersion}/data/query/${config.dataset}`;
     const query = `{
         "settings": *[_type == "siteSettings"][0]{name, professionalTagline, developerTagline, about, email, phone, githubUrl, linkedinUrl, instagramUrl},
-        "projects": *[_type == "project"] | order(order asc){_id, title, technologies, description, githubUrl, liveUrl, featured, videoUrl, "videoFileUrl": videoFile.asset->url},
+        "projects": *[_type == "project"] | order(order asc){_id, title, technologies, description, githubUrl, liveUrl, featured, videoUrl, "videoFileUrl": videoFile.asset->url, "imageUrl": image.asset->url},
         "photos": *[_type == "photo"] | order(order asc){_id, caption, alt, category, "imageUrl": image.asset->url},
         "posts": *[_type == "post"] | order(publishedAt desc){_id, title, slug, excerpt, publishedAt, category, externalUrl, body[]{..., children[]{...}}},
         "experiences": *[_type == "experience"] | order(order asc){_id, title, company, startDate, endDate, highlights},
@@ -48,13 +48,16 @@
             const technologies = Array.isArray(project.technologies)
                 ? project.technologies.join(', ')
                 : project.technologies || '';
+            const imageUrl = safeUrl(project.imageUrl);
             const githubUrl = safeUrl(project.githubUrl);
             const liveUrl = safeUrl(project.liveUrl);
             const videoUrl = safeUrl(project.videoUrl || project.videoFileUrl);
             const watchDemo = videoUrl
                 ? `<button type="button" class="contact-btn" style="padding: 8px 15px; font-size: 0.9rem; margin-top: 8px; background: #1a7a4a; border-color: #1a7a4a;" onclick="openVideoModal('${escapeHtml(videoUrl)}')"><i class="fas fa-play"></i> Watch Demo</button>`
                 : '';
-            return `<div class="project-card"><div class="project-content">
+            return `<div class="project-card">
+                ${imageUrl ? `<div class="project-thumb"><img src="${escapeHtml(imageUrl)}?auto=format&w=800" alt="${escapeHtml(project.title)} preview" loading="lazy"></div>` : ''}
+                <div class="project-content">
                 <h3 class="project-title">${escapeHtml(project.title)}</h3>
                 <p class="project-tech">${escapeHtml(technologies)}</p>
                 <p class="project-description">${escapeHtml(project.description)}</p>

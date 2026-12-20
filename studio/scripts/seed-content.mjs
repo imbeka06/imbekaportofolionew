@@ -192,6 +192,7 @@ const docs = [
     description: 'A real-time hybrid GNN and ML framework to detect organized fraud rings and synthetic identities in mobile money ecosystems. Features a dynamic transaction graph engine. ⭐ 2 · 🍴 4',
     githubUrl: 'https://github.com/imbeka06/hybrid-gnn-fraud-intel',
     liveUrl: 'https://hybrid-gnn-fraud-intel.netlify.app/',
+    image: {_type: 'image', asset: {_ref: 'image-95a397c55ebd606bd39132f72ab611e9d89a4738-1280x800-png'}},
     featured: true, order: 1,
   },
   {
@@ -201,6 +202,7 @@ const docs = [
     description: 'An elite-tier, AI-powered political influence laboratory. Uses graph theory and temporal modeling to detect hidden funding alliances, measure political entrenchment, and simulate influence. ⭐ 1 · 🍴 3',
     githubUrl: 'https://github.com/imbeka06/CIVIC_LENS',
     liveUrl: 'https://civic-lenswatch.netlify.app/',
+    image: {_type: 'image', asset: {_ref: 'image-a253f831781a9984914cc0717218ce0f0b4bee0a-1280x800-png'}},
     featured: true, order: 2,
   },
   {
@@ -210,6 +212,7 @@ const docs = [
     description: 'A Universal Research Assistant & Defense Simulator — an AI-powered research workflow system that helps students and researchers think, structure, and defend academic work without ghostwriting. ⭐ 1',
     githubUrl: 'https://github.com/imbeka06/Research-Assistant-System',
     liveUrl: 'https://imbeka-research-assistant-system.streamlit.app/',
+    image: {_type: 'image', asset: {_ref: 'image-9bb0f2fd39c30b58db3ea23349931cdd6e59207a-1280x800-png'}},
     featured: true, order: 3,
   },
   {
@@ -219,6 +222,7 @@ const docs = [
     description: 'AI that fixes unfair electricity billing by going beyond raw consumption. Uses smart data to separate rich from vulnerable households and identifies old, power-hungry appliances for fairer billing.',
     githubUrl: 'https://github.com/imbeka06/Equimeter',
     liveUrl: 'https://equimeter-ai.streamlit.app/',
+    image: {_type: 'image', asset: {_ref: 'image-b434560d184335a42c6b03fd03f76c5884e510fa-1280x800-png'}},
     featured: true, order: 4,
   },
   {
@@ -228,6 +232,7 @@ const docs = [
     description: 'An AI system architect that turns vague ideas into clear, structured, and buildable software systems. Reasons about design, generates documentation and code step-by-step. 🍴 4',
     githubUrl: 'https://github.com/imbeka06/ATLAS',
     liveUrl: '',
+    image: {_type: 'image', asset: {_ref: 'image-6707de0a9b54b336fe5d235b58cfc8811602b8eb-1280x800-png'}},
     featured: true, order: 5,
   },
   {
@@ -237,6 +242,7 @@ const docs = [
     description: 'An offline AI mobility assistant for visually impaired pedestrians. Uses Tethered Edge Computing (YOLOv8 + standard smartphones) to provide real-time, step-based spatial navigation.',
     githubUrl: 'https://github.com/imbeka06/neurovision-assist',
     liveUrl: '',
+    image: {_type: 'image', asset: {_ref: 'image-b0bbb55aafe1ab282b537308ae4f57895d98a61a-1280x800-png'}},
     featured: true, order: 6,
   },
   {
@@ -246,6 +252,7 @@ const docs = [
     description: 'An e-commerce transaction engine designed for business-to-business commerce.',
     githubUrl: '',
     liveUrl: '',
+    image: {_type: 'image', asset: {_ref: 'image-3ca527efa674cf8204167f4b9cbbf6c942b4e1a8-1280x800-png'}},
     featured: true, order: 7,
   },
   {
@@ -255,6 +262,7 @@ const docs = [
     description: 'A C-based record management system featuring data encryption, updating, and corrupt data handling.',
     githubUrl: '',
     liveUrl: '',
+    image: {_type: 'image', asset: {_ref: 'image-6f1fba92dd8339b51e58c823ebc9f30b096a79d8-1280x800-png'}},
     featured: true, order: 8,
   },
   {
@@ -264,6 +272,7 @@ const docs = [
     description: 'A C application built to handle traffic flow logic and buffer overflow scenarios from faulty sensors.',
     githubUrl: '',
     liveUrl: '',
+    image: {_type: 'image', asset: {_ref: 'image-548e85b269b77140243a45eddaec412b7f52763c-1280x800-png'}},
     featured: true, order: 9,
   },
 
