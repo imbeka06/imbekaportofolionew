@@ -86,7 +86,22 @@ cd studio
 npm run deploy
 ```
 
+The Studio is deployed at **https://imbeka-portfolio.sanity.studio/** (project `z67e015r`, app id `rq8xteyhcnkbpyo6jim5oh3g`).
+
+If `sanity deploy` fails with a permission or project error, the CLI is logged in to a different Sanity account than the project owner. Log in with the account that owns the project, or run the deploy with the project write token:
+
+```sh
+cd studio
+SANITY_AUTH_TOKEN="$SANITY_API_WRITE_TOKEN" npx sanity deploy -y
+```
+
+The first deploy asks for a studio hostname; the current one is `imbeka-portfolio`. The deploy writes the current project id and dataset from `studio/.env`.
+
 After deployment, content changes only require editing and publishing in Studio; the portfolio fetches the newly published content without code changes.
+
+## Contact form
+
+The contact form sends email through [FormSubmit](https://formsubmit.co) to `imbeka06@gmail.com` (see `src/app.js`). The first message triggers an activation email to `imbeka06@gmail.com`. Open that email and click the activation link once; all later messages are delivered normally. If the send fails, the form shows a direct `mailto:` link as a backup.
 
 ## Content behavior
 
