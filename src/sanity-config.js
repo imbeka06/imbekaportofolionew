@@ -16,5 +16,5 @@ window.SANITY_CONFIG = {
  * and paste it here. The key is public and safe to keep in this file.
  */
 window.CONTACT_CONFIG = {
-    web3formsAccessKey: ''
+    web3formsAccessKey: '1904ef84-8871-4b10-9e74-9bb13f9b113e'
 };
