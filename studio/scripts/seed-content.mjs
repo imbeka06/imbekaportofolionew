@@ -251,8 +251,8 @@ const docs = [
     technologies: ['Web Development', 'E-commerce'],
     description: 'An e-commerce transaction engine designed for business-to-business commerce.',
     githubUrl: '',
-    liveUrl: '',
-    image: {_type: 'image', asset: {_ref: 'image-3ca527efa674cf8204167f4b9cbbf6c942b4e1a8-1280x800-png'}},
+    liveUrl: 'https://spirospares.com/',
+    image: {_type: 'image', asset: {_ref: 'image-08d98bb03adfa843972b23fbe54007049dc67028-1280x800-png'}},
     featured: true, order: 7,
   },
   {
