@@ -18,6 +18,18 @@
     const video = document.getElementById('rbVideo');
     let videoReady = false;
 
+    // Phones and tablets get a smaller video file to save mobile data.
+    const SMALL_SCREEN_MAX = 900;
+    const smallScreen = window.matchMedia
+        ? window.matchMedia('(max-width: ' + SMALL_SCREEN_MAX + 'px)').matches
+        : window.innerWidth <= SMALL_SCREEN_MAX;
+    const VIDEO_DESKTOP = 'assets/bg/home-background.mp4';
+    const VIDEO_MOBILE = 'assets/bg/home-background-mobile.mp4';
+    if (video) {
+        video.src = smallScreen ? VIDEO_MOBILE : VIDEO_DESKTOP;
+        video.load();
+    }
+
     const scenes = [
         {
             name: 'Coding',
@@ -91,10 +103,24 @@
     }
 
     // ---- video background (used when the video file loads) ----
+    let retryBound = false;
+    function bindPlayRetry() {
+        if (retryBound) return;
+        retryBound = true;
+        const retry = function () {
+            if (active && videoReady && video && video.paused) startVideo();
+        };
+        ['pointerdown', 'touchstart', 'click'].forEach(function (name) {
+            document.addEventListener(name, retry, {passive: true});
+        });
+    }
     function startVideo() {
         if (!video || reduced) return;
         const p = video.play();
-        if (p && typeof p.catch === 'function') p.catch(function () {});
+        if (p && typeof p.catch === 'function') {
+            // Some phones block autoplay. Try again on the next tap.
+            p.catch(function () { bindPlayRetry(); });
+        }
     }
     function pauseVideo() {
         if (video && !video.paused) video.pause();
@@ -279,6 +305,15 @@
         pointer.ty = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
     }, {passive: true});
     document.addEventListener('pointerleave', function () { pointer.tx = 0; pointer.ty = 0; });
+
+    // Pause when the tab is hidden and resume when it is visible again.
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+            pauseVideo();
+        } else if (active && videoReady && !reduced) {
+            startVideo();
+        }
+    });
 
     if (button) button.style.display = 'none';
 
