@@ -172,6 +172,34 @@
         body.netflix-theme .scene-toggle:hover {
             background-color: rgba(229, 9, 20, 0.25);
         }
+        .sound-toggle {
+            position: fixed;
+            left: max(18px, env(safe-area-inset-left));
+            bottom: max(18px, env(safe-area-inset-bottom));
+            z-index: 950;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: rgba(10, 10, 10, 0.65);
+            color: var(--theme-white);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            backdrop-filter: blur(4px);
+            transition: background-color 0.3s, border-color 0.5s ease;
+        }
+        .sound-toggle:hover {
+            background-color: rgba(212, 175, 55, 0.25);
+        }
+        body.netflix-theme .sound-toggle {
+            border-color: rgba(229, 9, 20, 0.5);
+        }
+        body.netflix-theme .sound-toggle:hover {
+            background-color: rgba(229, 9, 20, 0.25);
+        }
         
         .theme-header {
             display: flex;
@@ -1420,6 +1448,14 @@
                  bottom: 12px;
                  font-size: 0.75rem;
                  padding: 8px 12px;
+             }
+             .sound-toggle {
+                 left: 12px;
+                 top: calc(68px + env(safe-area-inset-top));
+                 bottom: auto;
+                 font-size: 0.75rem;
+                 padding: 8px 12px;
+                 min-height: 40px;
              }
         }
 

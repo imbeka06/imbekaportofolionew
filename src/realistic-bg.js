@@ -8,6 +8,8 @@
     const bg = document.getElementById('realisticBg');
     const button = document.getElementById('sceneToggle');
     const label = document.getElementById('sceneToggleText');
+    const soundButton = document.getElementById('soundToggle');
+    const soundLabel = document.getElementById('soundToggleText');
     if (!container || !bg) return;
 
     const layers = [
@@ -125,6 +127,29 @@
     function pauseVideo() {
         if (video && !video.paused) video.pause();
     }
+    // ---- video sound (starts muted, the visitor turns it on) ----
+    let soundOn = false;
+    function updateSoundButton() {
+        if (!soundButton) return;
+        const icon = soundButton.querySelector('i');
+        soundButton.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        soundButton.setAttribute('aria-label', soundOn ? 'Mute background video sound' : 'Turn on background video sound');
+        soundButton.title = soundOn ? 'Mute video sound' : 'Turn on video sound';
+        if (icon) icon.className = 'fas ' + (soundOn ? 'fa-volume-high' : 'fa-volume-xmark');
+        if (soundLabel) soundLabel.textContent = soundOn ? 'Sound: On' : 'Sound: Off';
+    }
+    function showSoundButton(show) {
+        if (!soundButton) return;
+        soundButton.style.display = (show && !reduced) ? 'inline-flex' : 'none';
+    }
+    function setSound(on) {
+        soundOn = !!on;
+        if (video) {
+            video.muted = !soundOn;
+            if (soundOn && video.volume === 0) video.volume = 1;
+        }
+        updateSoundButton();
+    }
     function applyVideoParallax() {
         if (!video || reduced) return;
         const px = pointer.x * 12, py = pointer.y * 8;
@@ -137,6 +162,7 @@
         if (active) {
             container.classList.add('video-mode');
             if (button) button.style.display = 'none';
+            showSoundButton(true);
             startVideo();
             if (reduced) applyVideoParallax(); else startLoop();
         }
@@ -145,6 +171,7 @@
         if (!videoReady) return;
         videoReady = false;
         container.classList.remove('video-mode');
+        showSoundButton(false);
         if (active) {
             if (ready) {
                 started = true;
@@ -253,6 +280,7 @@
             if (videoReady) {
                 container.classList.add('video-mode');
                 if (button) button.style.display = 'none';
+                showSoundButton(true);
                 startVideo();
                 if (reduced) applyVideoParallax(); else startLoop();
             } else {
@@ -272,6 +300,7 @@
             active = false;
             container.classList.remove('realistic-active');
             pauseVideo();
+            showSoundButton(false);
             if (button) button.style.display = 'none';
             stopLoop();
         }
@@ -300,6 +329,15 @@
             if (active && ready && !videoReady) nextScene();
         });
     }
+    if (soundButton) {
+        soundButton.addEventListener('click', function () {
+            setSound(!soundOn);
+            if (active && videoReady && video) {
+                if (!reduced && video.paused) startVideo();
+            }
+        });
+    }
+    updateSoundButton();
     window.addEventListener('pointermove', function (e) {
         pointer.tx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
         pointer.ty = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
