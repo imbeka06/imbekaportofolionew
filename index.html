@@ -13,7 +13,10 @@
 <body>
     <!-- Background Container -->
     <div class="background-container" id="backgroundContainer">
-        <canvas id="background3d" aria-hidden="true"></canvas>
+        <div class="realistic-bg" id="realisticBg" aria-hidden="true">
+            <div class="rb-layer" data-rb-layer="0"></div>
+            <div class="rb-layer" data-rb-layer="1"></div>
+        </div>
         <div class="background-overlay"></div>
     </div>
 
@@ -949,15 +952,13 @@
         </div>
     </div>
 
-    <button class="scene-toggle" id="sceneToggle" type="button" title="Click to change the 3D background scene">
-        <i class="fas fa-cubes"></i> <span id="sceneToggleText">3D scene</span>
+    <button class="scene-toggle" id="sceneToggle" type="button" title="Click to change the background scene">
+        <i class="fas fa-images"></i> <span id="sceneToggleText">Scene: Coding</span>
     </button>
 
     <script src="src/sanity-config.js"></script>
     <script src="src/cms.js"></script>
-    <script src="src/background3d-core.js"></script>
-    <script src="src/background3d-char.js"></script>
-    <script src="src/background3d-scenes.js"></script>
+    <script src="src/realistic-bg.js"></script>
     <script src="src/app.js"></script>
 </body>
 </html>

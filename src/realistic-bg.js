@@ -1,0 +1,230 @@
+/* Realistic animated background for the 4-card home page.
+   Uses real photos of the same person with slow camera motion (Ken Burns),
+   crossfades, mouse parallax and a click-to-change scene button. */
+(function () {
+    'use strict';
+
+    const container = document.getElementById('backgroundContainer');
+    const bg = document.getElementById('realisticBg');
+    const button = document.getElementById('sceneToggle');
+    const label = document.getElementById('sceneToggleText');
+    if (!container || !bg) return;
+
+    const layers = [
+        bg.querySelector('[data-rb-layer="0"]'),
+        bg.querySelector('[data-rb-layer="1"]')
+    ];
+    if (!layers[0] || !layers[1]) return;
+
+    const scenes = [
+        {
+            name: 'Coding',
+            image: 'assets/bg/coding.jpg',
+            position: '50% 40%',
+            zoom: [1.06, 1.16],
+            pan: [[-1.2, 0.4], [1.2, -0.6]]
+        },
+        {
+            name: 'Hiking',
+            image: 'assets/bg/hiking.jpg',
+            position: '50% 45%',
+            zoom: [1.08, 1.18],
+            pan: [[1.2, 0.4], [-1.2, -0.6]]
+        },
+        {
+            name: 'Photography',
+            image: 'assets/bg/photography.jpg',
+            position: '50% 40%',
+            zoom: [1.06, 1.17],
+            pan: [[-1.0, 0.5], [1.0, -0.5]]
+        }
+    ];
+
+    // Only use scenes whose image file is present (kept in scene order).
+    const available = [];
+    const loaded = [];
+    let pending = scenes.length;
+    function checkDone() {
+        pending--;
+        if (pending === 0) {
+            loaded.sort((a, b) => a - b).forEach((i) => available.push(i));
+            finishSetup();
+        }
+    }
+    scenes.forEach((scene, index) => {
+        const img = new Image();
+        img.onload = () => { loaded.push(index); checkDone(); };
+        img.onerror = checkDone;
+        img.src = scene.image;
+    });
+
+    const reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const reduced = !!(reduceQuery && reduceQuery.matches);
+    const pointer = {x: 0, y: 0, tx: 0, ty: 0};
+
+    const SCENE_MS = 14000;
+    const FADE_MS = 1400;
+    let active = false;
+    let started = false;
+    let ready = false;
+    let current = 0;          // index inside available[]
+    let front = 0;            // which layer is in front
+    let layerState = [
+        {sceneIndex: -1, startTime: 0},
+        {sceneIndex: -1, startTime: 0}
+    ];
+    let sceneStart = 0;
+    let rafId = null;
+    let lastTime = 0;
+
+    function sceneOf(pos) {
+        return scenes[available[pos]];
+    }
+
+    function updateButton() {
+        if (!label || !button) return;
+        const scene = ready ? sceneOf(current) : scenes[0];
+        label.textContent = 'Scene: ' + scene.name;
+        button.setAttribute('aria-label', 'Change background scene. Current: ' + scene.name);
+    }
+
+    function applyLayer(layer, state, now) {
+        const scene = scenes[state.sceneIndex];
+        if (!scene) return;
+        const duration = SCENE_MS + FADE_MS + 1000;
+        const p = reduced ? 0.4 : Math.min(1, Math.max(0, (now - state.startTime) / duration));
+        const ease = p * p * (3 - 2 * p);
+        const zoom = scene.zoom[0] + (scene.zoom[1] - scene.zoom[0]) * ease;
+        const panX = scene.pan[0][0] + (scene.pan[1][0] - scene.pan[0][0]) * ease;
+        const panY = scene.pan[0][1] + (scene.pan[1][1] - scene.pan[0][1]) * ease;
+        const px = reduced ? 0 : pointer.x * 14;
+        const py = reduced ? 0 : pointer.y * 10;
+        layer.style.transform = 'translate3d(' + (panX + px).toFixed(2) + 'px,' + (panY + py).toFixed(2) + 'px,0) scale(' + zoom.toFixed(4) + ')';
+    }
+
+    function showScene(pos, instant) {
+        if (!ready) return;
+        pos = ((pos % available.length) + available.length) % available.length;
+        const scene = sceneOf(pos);
+        const now = performance.now();
+        const nextFront = instant ? front : 1 - front;
+        const nextLayer = layers[nextFront];
+        const prevFront = front;
+
+        nextLayer.style.backgroundImage = "url('" + scene.image + "')";
+        nextLayer.style.backgroundPosition = scene.position;
+        layerState[nextFront] = {sceneIndex: available[pos], startTime: now};
+        applyLayer(nextLayer, layerState[nextFront], now);
+
+        if (instant) {
+            nextLayer.classList.add('active');
+            layers[1 - nextFront].classList.remove('active');
+        } else {
+            // Force the browser to see opacity 0 before fading in.
+            nextLayer.classList.remove('active');
+            void nextLayer.offsetWidth;
+            nextLayer.classList.add('active');
+            layers[prevFront].classList.remove('active');
+        }
+
+        front = nextFront;
+        current = pos;
+        sceneStart = now;
+        updateButton();
+    }
+
+    function nextScene() {
+        showScene(current + 1, false);
+    }
+
+    function tick(now) {
+        if (!active || !ready) { rafId = null; return; }
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+        pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 5);
+        pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 5);
+
+        applyLayer(layers[0], layerState[0], now);
+        applyLayer(layers[1], layerState[1], now);
+
+        if (!reduced && available.length > 1 && now - sceneStart > SCENE_MS) {
+            showScene(current + 1, false);
+        }
+        rafId = requestAnimationFrame(tick);
+    }
+
+    function startLoop() {
+        if (reduced || rafId !== null) return;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+    }
+
+    function stopLoop() {
+        if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+    }
+
+    function setView(view) {
+        const wantsHome = view === 'home';
+        if (wantsHome) {
+            if (active) return;
+            active = true;
+            container.classList.add('realistic-active');
+            if (button) button.style.display = 'inline-flex';
+            if (ready && !started) {
+                started = true;
+                showScene(0, true);
+            }
+            if (reduced) {
+                layers.forEach((layer, i) => applyLayer(layer, layerState[i], performance.now()));
+            } else {
+                startLoop();
+            }
+        } else {
+            if (!active) return;
+            active = false;
+            container.classList.remove('realistic-active');
+            if (button) button.style.display = 'none';
+            stopLoop();
+        }
+    }
+
+    function finishSetup() {
+        ready = available.length > 0;
+        updateButton();
+        if (!ready) {
+            // Fallback: let the old photo backgrounds work everywhere.
+            container.classList.remove('realistic-active');
+            if (button) button.style.display = 'none';
+            return;
+        }
+        if (active && !started) {
+            started = true;
+            showScene(0, true);
+            if (!reduced) startLoop();
+        }
+    }
+
+    if (button) {
+        button.addEventListener('click', function () {
+            if (active && ready) nextScene();
+        });
+    }
+    window.addEventListener('pointermove', function (e) {
+        pointer.tx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
+        pointer.ty = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
+    }, {passive: true});
+    document.addEventListener('pointerleave', function () { pointer.tx = 0; pointer.ty = 0; });
+
+    if (button) button.style.display = 'none';
+
+    window.PortfolioRealisticBackground = {
+        isEnabled: function () { return ready || pending > 0; },
+        setView: setView,
+        next: nextScene,
+        setScene: function (i) { showScene(i, false); },
+        currentName: function () { return ready ? sceneOf(current).name : ''; }
+    };
+}());
