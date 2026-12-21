@@ -22,6 +22,11 @@
             /* Apply the theme font */
             font-family: 'Cinzel', serif;
         }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
         
         body {
             /* Default to GoT Theme */
@@ -29,7 +34,21 @@
             color: var(--theme-white);
             line-height: 1.6;
             overflow-x: hidden;
+            overflow-wrap: break-word;
             transition: background-color 0.5s ease;
+        }
+
+        img, video {
+            max-width: 100%;
+        }
+
+        button, a, .profile, .project-card, .blog-card {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .mobile-menu-btn {
+            display: none;
         }
         
         body.netflix-theme {
@@ -1071,10 +1090,6 @@
             .theme-header {
                 padding: 15px 20px;
             }
-            /* Hide desktop theme switcher on smaller screens */
-            .desktop-theme-switcher {
-                display: none;
-            }
             .logo {
                 font-size: 1.8rem;
             }
@@ -1106,32 +1121,57 @@
             }
         }
         
-        @media (min-width: 769px) {
+        @media (min-width: 901px) {
             /* Hide mobile theme switcher on larger screens */
             .mobile-theme-switcher {
                 display: none;
             }
         }
 
-        @media (max-width: 768px) { /* Changed breakpoint for nav */
+        @media (max-width: 900px) { /* Collapse the nav into a menu up to tablet size */
              .desktop-theme-switcher {
                 display: none; /* Hide desktop switcher */
+            }
+            .theme-header {
+                padding: 12px 16px;
+                padding-top: max(12px, env(safe-area-inset-top));
+            }
+            .logo {
+                font-size: 1.35rem;
+            }
+            .logo i {
+                font-size: 1.15rem;
+                margin-right: 8px;
             }
             .nav-links {
                 display: none; /* Hide by default on mobile */
                 position: fixed;
-                top: 70px; /* Adjust based on header height */
+                top: 0;
                 left: 0;
                 width: 100%;
+                max-height: 100vh;
+                max-height: 100dvh;
+                overflow-y: auto;
                 background-color: var(--theme-black); /* Use theme color */
                 flex-direction: column;
-                padding: 20px;
-                gap: 15px;
+                padding: 88px 20px 28px;
+                padding-top: calc(88px + env(safe-area-inset-top));
+                gap: 6px;
                 transform: translateY(-100%);
                 opacity: 0;
+                pointer-events: none;
                 transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.5s ease;
                 z-index: 999;
                 box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            }
+            .nav-links a {
+                padding: 12px 4px;
+                font-size: 1.1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .mobile-theme-switcher {
+                justify-content: center;
+                min-height: 44px;
             }
             body.netflix-theme .nav-links {
                 background-color: var(--netflix-black);
@@ -1141,10 +1181,15 @@
                 display: flex; /* Show when active */
                 transform: translateY(0);
                 opacity: 1;
+                pointer-events: auto;
             }
             
             .mobile-menu-btn {
-                display: block; /* Show hamburger */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 44px;
+                height: 44px;
                 background: none;
                 border: none;
                 color: var(--theme-white);
@@ -1204,4 +1249,188 @@
              #blog-post-balance-view .content-section {
                  padding: 20px;
              }
+
+             /* --- Mobile and tablet refinements --- */
+             .profile-selection {
+                 padding: 88px 16px 40px;
+                 min-height: 100vh;
+                 min-height: 100dvh;
+             }
+             .profile-title {
+                 font-size: 1.9rem;
+                 margin-bottom: 28px;
+                 padding: 0 4px;
+             }
+             #story-view .profile-title {
+                 font-size: 2rem !important;
+             }
+             #story-view .story-text {
+                 font-size: 1rem !important;
+                 line-height: 1.6 !important;
+                 margin-bottom: 24px !important;
+             }
+             #story-view .story-text[style] {
+                 font-size: 1.1rem !important;
+                 margin-bottom: 32px !important;
+             }
+             #story-view .contact-btn {
+                 padding: 15px 28px !important;
+                 font-size: 1.05rem !important;
+                 width: min(100%, 300px);
+             }
+             .profiles-container {
+                 gap: 14px;
+                 margin-top: 24px;
+                 width: 100%;
+             }
+             .profile {
+                 width: 132px;
+                 max-width: 100%;
+             }
+             .profile-img {
+                 width: 132px;
+                 height: 132px;
+                 max-width: 100%;
+                 font-size: 40px;
+             }
+             .profile-name {
+                 font-size: 1rem;
+             }
+             .browse-text {
+                 margin-top: 32px;
+                 font-size: 1rem;
+             }
+
+             .view-content {
+                 padding: 84px 16px 32px;
+                 padding-top: calc(84px + env(safe-area-inset-top));
+                 min-height: 100vh;
+                 min-height: 100dvh;
+             }
+             .back-btn {
+                 padding: 10px 16px;
+                 font-size: 0.9rem;
+                 margin-bottom: 20px;
+                 min-height: 44px;
+             }
+             .view-header {
+                 margin-bottom: 16px;
+             }
+             .view-title {
+                 font-size: 1.7rem;
+                 line-height: 1.25;
+             }
+             .view-subtitle {
+                 font-size: 1.05rem;
+                 margin-bottom: 20px;
+             }
+             .content-section {
+                 padding: 18px 16px;
+                 margin-bottom: 20px;
+                 backdrop-filter: none;
+             }
+             .section-title {
+                 font-size: 1.35rem;
+                 margin-bottom: 14px;
+             }
+             .item-title {
+                 font-size: 1.15rem;
+             }
+             .item-subtitle {
+                 font-size: 1rem;
+             }
+             .category-title {
+                 font-size: 1.05rem;
+                 margin-bottom: 10px;
+             }
+             .skill-category,
+             .fact-card {
+                 padding: 16px;
+             }
+             .project-content,
+             .blog-content {
+                 padding: 16px;
+             }
+             .project-title,
+             .blog-title {
+                 font-size: 1.15rem;
+             }
+             .project-description,
+             .blog-excerpt {
+                 font-size: 0.92rem;
+             }
+             .blog-post-content p {
+                 font-size: 1rem;
+                 line-height: 1.7;
+             }
+             .blog-post-content h3 {
+                 font-size: 1.25rem;
+             }
+             .contact-buttons {
+                 gap: 12px;
+             }
+             .contact-btn,
+             .social-btn {
+                 min-height: 44px;
+             }
+             /* Inline minmax widths can be larger than a phone screen. */
+             .skill-grid,
+             .project-grid,
+             .fact-grid,
+             .adventure-gallery {
+                 grid-template-columns: 1fr !important;
+                 gap: 16px;
+                 margin-top: 16px;
+             }
+             .gallery-item {
+                 height: 190px;
+             }
+             /* Captions stay visible on touch screens. */
+             .gallery-caption {
+                 transform: translateY(0);
+                 padding: 12px;
+                 font-size: 0.9rem;
+             }
+             .experience-item ul,
+             .education-item ul {
+                 margin-left: 18px;
+             }
+
+             /* Modals fit small screens and scroll when needed. */
+             .modal-content {
+                 padding: 20px;
+                 width: 94%;
+                 max-height: 92vh;
+                 max-height: 92dvh;
+                 overflow-y: auto;
+             }
+             .modal-title {
+                 font-size: 1.4rem;
+                 margin-bottom: 14px;
+             }
+             .form-group {
+                 margin-bottom: 14px;
+             }
+             .form-group input, .form-group textarea {
+                 font-size: 16px; /* Stops phones from zooming in on focus. */
+                 padding: 12px;
+             }
+             .scene-toggle {
+                 right: 12px;
+                 bottom: 12px;
+                 font-size: 0.75rem;
+                 padding: 8px 12px;
+             }
+        }
+
+        /* Do not keep hover zoom effects stuck on touch screens. */
+        @media (hover: none) {
+            .profile:hover,
+            .project-card:hover,
+            .blog-card:hover,
+            .contact-btn:hover,
+            .social-btn:hover,
+            .gallery-item:hover img {
+                transform: none;
+            }
         }
