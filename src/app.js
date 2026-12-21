@@ -203,6 +203,14 @@
             const backgroundContainer = document.getElementById('backgroundContainer');
             if (!backgroundContainer) return; // Safety check
 
+            // When the 3D background is active, switch its scene instead of the photo
+            if (backgroundContainer.classList.contains('has-3d')) {
+                if (window.PortfolioBackground3D && window.PortfolioBackground3D.setSceneForView) {
+                    window.PortfolioBackground3D.setSceneForView(view);
+                }
+                return;
+            }
+
             const isNetflix = document.body.classList.contains('netflix-theme');
             const currentTheme = isNetflix ? 'netflix' : 'got';
             
