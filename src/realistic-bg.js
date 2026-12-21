@@ -15,6 +15,8 @@
         bg.querySelector('[data-rb-layer="1"]')
     ];
     if (!layers[0] || !layers[1]) return;
+    const video = document.getElementById('rbVideo');
+    let videoReady = false;
 
     const scenes = [
         {
@@ -88,6 +90,53 @@
         button.setAttribute('aria-label', 'Change background scene. Current: ' + scene.name);
     }
 
+    // ---- video background (used when the video file loads) ----
+    function startVideo() {
+        if (!video || reduced) return;
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+    function pauseVideo() {
+        if (video && !video.paused) video.pause();
+    }
+    function applyVideoParallax() {
+        if (!video || reduced) return;
+        const px = pointer.x * 12, py = pointer.y * 8;
+        video.style.transform = 'translate3d(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px,0) scale(1.04)';
+    }
+    function enableVideoMode() {
+        if (videoReady) return;
+        if (!video || !video.videoWidth) return;
+        videoReady = true;
+        if (active) {
+            container.classList.add('video-mode');
+            if (button) button.style.display = 'none';
+            startVideo();
+            if (reduced) applyVideoParallax(); else startLoop();
+        }
+    }
+    function disableVideoMode() {
+        if (!videoReady) return;
+        videoReady = false;
+        container.classList.remove('video-mode');
+        if (active) {
+            if (ready) {
+                started = true;
+                showScene(0, true);
+                if (button) button.style.display = 'inline-flex';
+                if (!reduced) startLoop();
+            }
+        }
+    }
+    if (video) {
+        if (video.readyState >= 2 && video.videoWidth > 0) enableVideoMode();
+        video.addEventListener('loadeddata', enableVideoMode);
+        video.addEventListener('canplay', enableVideoMode);
+        video.addEventListener('error', disableVideoMode);
+        const source = video.querySelector('source');
+        if (source) source.addEventListener('error', disableVideoMode);
+    }
+
     function applyLayer(layer, state, now) {
         const scene = scenes[state.sceneIndex];
         if (!scene) return;
@@ -138,17 +187,20 @@
     }
 
     function tick(now) {
-        if (!active || !ready) { rafId = null; return; }
+        if (!active || !(videoReady || ready)) { rafId = null; return; }
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
         lastTime = now;
         pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 5);
         pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 5);
 
-        applyLayer(layers[0], layerState[0], now);
-        applyLayer(layers[1], layerState[1], now);
-
-        if (!reduced && available.length > 1 && now - sceneStart > SCENE_MS) {
-            showScene(current + 1, false);
+        if (videoReady) {
+            applyVideoParallax();
+        } else {
+            applyLayer(layers[0], layerState[0], now);
+            applyLayer(layers[1], layerState[1], now);
+            if (!reduced && available.length > 1 && now - sceneStart > SCENE_MS) {
+                showScene(current + 1, false);
+            }
         }
         rafId = requestAnimationFrame(tick);
     }
@@ -172,20 +224,28 @@
             if (active) return;
             active = true;
             container.classList.add('realistic-active');
-            if (button) button.style.display = 'inline-flex';
-            if (ready && !started) {
-                started = true;
-                showScene(0, true);
-            }
-            if (reduced) {
-                layers.forEach((layer, i) => applyLayer(layer, layerState[i], performance.now()));
+            if (videoReady) {
+                container.classList.add('video-mode');
+                if (button) button.style.display = 'none';
+                startVideo();
+                if (reduced) applyVideoParallax(); else startLoop();
             } else {
-                startLoop();
+                if (button) button.style.display = 'inline-flex';
+                if (ready && !started) {
+                    started = true;
+                    showScene(0, true);
+                }
+                if (reduced) {
+                    layers.forEach((layer, i) => applyLayer(layer, layerState[i], performance.now()));
+                } else {
+                    startLoop();
+                }
             }
         } else {
             if (!active) return;
             active = false;
             container.classList.remove('realistic-active');
+            pauseVideo();
             if (button) button.style.display = 'none';
             stopLoop();
         }
@@ -195,12 +255,14 @@
         ready = available.length > 0;
         updateButton();
         if (!ready) {
-            // Fallback: let the old photo backgrounds work everywhere.
-            container.classList.remove('realistic-active');
-            if (button) button.style.display = 'none';
+            if (!videoReady) {
+                // Fallback: let the old photo backgrounds work everywhere.
+                container.classList.remove('realistic-active');
+                if (button) button.style.display = 'none';
+            }
             return;
         }
-        if (active && !started) {
+        if (active && !started && !videoReady) {
             started = true;
             showScene(0, true);
             if (!reduced) startLoop();
@@ -209,7 +271,7 @@
 
     if (button) {
         button.addEventListener('click', function () {
-            if (active && ready) nextScene();
+            if (active && ready && !videoReady) nextScene();
         });
     }
     window.addEventListener('pointermove', function (e) {
@@ -221,7 +283,7 @@
     if (button) button.style.display = 'none';
 
     window.PortfolioRealisticBackground = {
-        isEnabled: function () { return ready || pending > 0; },
+        isEnabled: function () { return ready || videoReady || pending > 0; },
         setView: setView,
         next: nextScene,
         setScene: function (i) { showScene(i, false); },
