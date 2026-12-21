@@ -106,11 +106,16 @@
 
     // ---- video background (used when the video file loads) ----
     let retryBound = false;
+    let playBlocked = false;
     function bindPlayRetry() {
         if (retryBound) return;
         retryBound = true;
-        const retry = function () {
-            if (active && videoReady && video && video.paused) startVideo();
+        const retry = function (e) {
+            if (!active || !videoReady || !video || !playBlocked) return;
+            // Taps on the sound button use its own click handler.
+            if (soundButton && e.target && soundButton.contains(e.target)) return;
+            playBlocked = false;
+            startVideo();
         };
         ['pointerdown', 'touchstart', 'click'].forEach(function (name) {
             document.addEventListener(name, retry, {passive: true});
@@ -118,17 +123,27 @@
     }
     function startVideo() {
         if (!video || reduced) return;
+        playBlocked = false;
+        video.muted = !soundOn;
         const p = video.play();
         if (p && typeof p.catch === 'function') {
-            // Some phones block autoplay. Try again on the next tap.
-            p.catch(function () { bindPlayRetry(); });
+            p.catch(function () {
+                // The browser blocked sound. Play muted, then unmute on the next tap.
+                if (!video.muted) {
+                    video.muted = true;
+                    const p2 = video.play();
+                    if (p2 && typeof p2.catch === 'function') p2.catch(function () {});
+                }
+                playBlocked = true;
+                bindPlayRetry();
+            });
         }
     }
     function pauseVideo() {
         if (video && !video.paused) video.pause();
     }
-    // ---- video sound (starts muted, the visitor turns it on) ----
-    let soundOn = false;
+    // ---- video sound (on by default, the visitor can switch it off) ----
+    let soundOn = true;
     function updateSoundButton() {
         if (!soundButton) return;
         const icon = soundButton.querySelector('i');
@@ -331,6 +346,14 @@
     }
     if (soundButton) {
         soundButton.addEventListener('click', function () {
+            if (playBlocked) {
+                // First tap after a blocked autoplay: turn the sound on, do not switch it off.
+                playBlocked = false;
+                soundOn = true;
+                updateSoundButton();
+                if (active && videoReady && !reduced) startVideo();
+                return;
+            }
             setSound(!soundOn);
             if (active && videoReady && video) {
                 if (!reduced && video.paused) startVideo();
