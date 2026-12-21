@@ -154,13 +154,12 @@
             gap: 8px;
             padding: 8px 14px;
             border-radius: 20px;
-            background: rgba(10, 10, 10, 0.65);
+            background: rgba(10, 10, 10, 0.82);
             color: var(--theme-white);
             border: 1px solid rgba(212, 175, 55, 0.5);
             cursor: pointer;
             font-family: 'Cinzel', serif;
             font-size: 0.85rem;
-            backdrop-filter: blur(4px);
             transition: background-color 0.3s, border-color 0.5s ease;
         }
         .scene-toggle:hover {
@@ -182,13 +181,12 @@
             gap: 8px;
             padding: 8px 14px;
             border-radius: 20px;
-            background: rgba(10, 10, 10, 0.65);
+            background: rgba(10, 10, 10, 0.82);
             color: var(--theme-white);
             border: 1px solid rgba(212, 175, 55, 0.5);
             cursor: pointer;
             font-family: 'Cinzel', serif;
             font-size: 0.85rem;
-            backdrop-filter: blur(4px);
             transition: background-color 0.3s, border-color 0.5s ease;
         }
         .sound-toggle:hover {
@@ -1457,6 +1455,12 @@
                  padding: 8px 12px;
                  min-height: 40px;
              }
+             /* No zoom or movement on the video on small screens.
+                It keeps the picture sharp and lets the phone play it smoothly. */
+             .rb-video {
+                 transform: none;
+                 will-change: auto;
+             }
         }
 
         /* Do not keep hover zoom effects stuck on touch screens. */
@@ -1468,5 +1472,9 @@
             .social-btn:hover,
             .gallery-item:hover img {
                 transform: none;
+            }
+            .rb-video {
+                transform: none;
+                will-change: auto;
             }
         }

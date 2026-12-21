@@ -76,6 +76,10 @@
 
     const reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     const reduced = !!(reduceQuery && reduceQuery.matches);
+    const touchQuery = window.matchMedia ? window.matchMedia('(hover: none)') : null;
+    // Parallax on the video is only for desktop mice. On touch screens it
+    // makes the video stutter and soft, so it stays off there.
+    const videoParallax = !smallScreen && !(touchQuery && touchQuery.matches);
     const pointer = {x: 0, y: 0, tx: 0, ty: 0};
 
     const SCENE_MS = 14000;
@@ -165,10 +169,14 @@
         }
         updateSoundButton();
     }
+    let lastVideoTransform = '';
     function applyVideoParallax() {
-        if (!video || reduced) return;
+        if (!video || reduced || !videoParallax) return;
         const px = pointer.x * 12, py = pointer.y * 8;
-        video.style.transform = 'translate3d(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px,0) scale(1.04)';
+        const next = 'translate3d(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px,0) scale(1.04)';
+        if (next === lastVideoTransform) return;
+        lastVideoTransform = next;
+        video.style.transform = next;
     }
     function enableVideoMode() {
         if (videoReady) return;
@@ -262,6 +270,7 @@
         pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 5);
 
         if (videoReady) {
+            if (!videoParallax) { rafId = null; return; }
             applyVideoParallax();
         } else {
             applyLayer(layers[0], layerState[0], now);
