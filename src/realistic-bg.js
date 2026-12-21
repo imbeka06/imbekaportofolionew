@@ -57,9 +57,12 @@
     ];
 
     // Only use scenes whose image file is present (kept in scene order).
+    // The fallback photos are loaded only when the video fails or is not ready,
+    // so visitors with a working video do not download them (saves about 4.8 MB).
     const available = [];
     const loaded = [];
-    let pending = scenes.length;
+    let pending = 0;
+    let fallbackStarted = false;
     function checkDone() {
         pending--;
         if (pending === 0) {
@@ -67,12 +70,17 @@
             finishSetup();
         }
     }
-    scenes.forEach((scene, index) => {
-        const img = new Image();
-        img.onload = () => { loaded.push(index); checkDone(); };
-        img.onerror = checkDone;
-        img.src = scene.image;
-    });
+    function ensureFallbackScenes() {
+        if (fallbackStarted) return;
+        fallbackStarted = true;
+        pending = scenes.length;
+        scenes.forEach((scene, index) => {
+            const img = new Image();
+            img.onload = () => { loaded.push(index); checkDone(); };
+            img.onerror = checkDone;
+            img.src = scene.image;
+        });
+    }
 
     const reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     const reduced = !!(reduceQuery && reduceQuery.matches);
@@ -195,6 +203,7 @@
         videoReady = false;
         container.classList.remove('video-mode');
         showSoundButton(false);
+        ensureFallbackScenes();
         if (active) {
             if (ready) {
                 started = true;
@@ -308,6 +317,8 @@
                 startVideo();
                 if (reduced) applyVideoParallax(); else startLoop();
             } else {
+                // Load the fallback photos only if the video is not ready.
+                ensureFallbackScenes();
                 if (button) button.style.display = 'inline-flex';
                 if (ready && !started) {
                     started = true;
